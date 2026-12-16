@@ -46,7 +46,7 @@ The engineering story should be demonstrable: frontend state transitions, API co
 | Reliability | Loading/error/empty states, backend authorization, source integrity, transaction rollback, retry recovery, stale-response handling | No offline mutation queue or optimistic financial success |
 | Delivery | Reproducible setup, controlled demo access, verified deployed flow, short walkthrough and factual project description | Public deployment/account changes require explicit execution authority |
 
-Additional scope recommendations requiring confirmation in D01: seed catalogs instead of building catalog management UI; hide clinical-note entry in this demo rather than silently dropping entered notes; collect a real optional DOB instead of converting age to an invented date; use manual MRN unless existing evidence supports a different agreed mechanism; keep fee-only entry outside the demo UI while preserving independent fee-event modeling. These are demonstration cuts, not claims that those clinic requirements disappeared.
+Additional scope recommendations requiring confirmation in D01: seed catalogs instead of building catalog management UI; hide clinical-note entry in this demo rather than silently dropping entered notes; collect a real optional DOB instead of converting age to an invented date; use manual MRN unless existing evidence supports a different agreed mechanism. Om approved a single examination-only entry point at checkout on 18 November. These are demonstration cuts, not claims that those clinic requirements disappeared.
 
 No package-bearing records should enter the demo flow. Do not silently charge ordinary therapy for a real patient whose valid package is unsupported. The isolated dataset and supported workflow must make that exclusion explicit.
 
@@ -119,7 +119,7 @@ Keep three statuses distinct: **plan complete**, **implementation complete**, an
 | F05 | Partial and repeated collections; split Cash/UPI; terminal whole-residual waiver with reason; full four-state reporting and concurrency | Required clinic MVP, after demo; A07/A09 |
 | F06 | Refund module and mistaken-package financial workflows, admin-only with mandatory reason; retain separate refund/new-payment records | Planned clinic scope under S31/S33; exact refund accounting design must be reconciled before building, not invented here |
 | F07 | Standalone performed treatments with service identity and mandatory anatomy, no fake complaint, distinct charge on combined invoice | Required clinic workflow, after demo; A03 |
-| F08 | First/recurrent fee-only checkout without dummy care; qualifying-attendance queries also count these events | Required clinic workflow, after demo UI; A01/A04 |
+| F08 | First/recurrent fee-only checkout without dummy care; qualifying-attendance queries also count these events | Included at demo checkout through one entry point; A01/A04 |
 | F09 | Admin catalog additions, complaint-catalog append-only who/when/what trail, service prices and availability; immutable service names after launch; flat rate settings | Operational MVP setup/management; seed-only demo is not a replacement |
 | F10 | Clinical notes contract and persistence; patient warning notes in relevant contexts; preserve notes/alerts distinction | Resolve exact operational fields; do not infer alerts/vitals from notes |
 | F11 | Needs Attention: separate overdue-review package list and all positive invoice dues sorted by balance; includes small balances; no invented debt threshold | Required agreed operational behavior; after package/payment completion |

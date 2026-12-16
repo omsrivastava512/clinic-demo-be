@@ -40,11 +40,11 @@ Read [scope and ownership](README.md), [source/PR reconciliation](EVIDENCE.md), 
 
 - [ ] **P01.01 · PAIR** — Walk through the exact demonstration from sign-in to later retrieval. Record supported actors, entry points, saved records, and the final observable result.
 - [ ] **P01.02 · OM** — Confirm synthetic data, one clinic, and provisioned admin access for this slice. Decide whether the first demonstration is guided or separately accessible to reviewers.
-- [ ] **P01.03 · OM** — Confirm the proposed cuts: seeded catalogs, no package-bearing cases, no note-entry UI, no standalone/fee-only UI, and full single-tender settlement only. Preserve all deferred clinic requirements under F01–F25.
+- [ ] **P01.03 · OM** — Confirm the proposed cuts: seeded catalogs, no package-bearing cases, no note-entry UI, no standalone-treatment entry UI, and full single-tender settlement only. Preserve all deferred clinic requirements under F01–F25.
 - [ ] **P01.04 · PAIR** — Review the six topic pages and reconciliation register against EVIDENCE. Resolve only conflicts that block a supported demo path; do not reopen settled business rules without a specific reason.
 - [ ] **P01.05 · PAIR** — Classify the second owner call's bulk settlement, early upgrade, retrospective pricing, and waiver statements as unreconciled where appropriate. Record their impact on deferred work without silently promoting them to policy.
 - [ ] **P01.06 · PAIR** — Confirm clinical-only review before issuance and separate payment after issuance. Demonstrate on paper exactly when care, fees, invoice lines, and receipts become saved.
-- [ ] **P01.07 · PAIR** — Confirm patient-wide calendar recency and the 0–9/10–29/30+ fee boundaries. Identify all qualifying event types, including fee-only records even though their creation UI is deferred.
+- [ ] **P01.07 · PAIR** — Confirm patient-wide calendar recency and the 0–9/10–29/30+ fee boundaries. Identify all qualifying event types, including examination-only invoices issued through the demo.
 - [ ] **P01.08 · OM** — Choose the patient field and MRN rules from D06/D07. Record required/optional fields, valid unknowns, and identity/display distinctions rather than inheriting mock fields.
 - [ ] **P01.09 · OM** — Approve or replace the proposed complaint-course save timing in D09. State what remains saved after canceling an unissued visit.
 - [ ] **P01.10 · PAIR** — Agree the clinical draft's deselection/back/cancel behavior within this demo. Record the treatment-data consequences without declaring the wider parked A13 question settled.
@@ -207,7 +207,7 @@ This is a bounded learning slice, spread across the agreed independent blocks. A
 
 **Depends on:** approved contracts/schema/auth, G2. **Decisions:** D12–D16, D22. **Gate:** G3. **Checks:** AC-040–AC-076, AC-117–AC-121.
 
-- [ ] **P10.01 · AI** — Implement the approved checkout RPC boundary with explicit contract validation. Reject malformed, unsupported, or inconsistent patient/course/service identities before any effect commits.
+- [ ] **P10.01 · AI** — Support the examination-only entry point through the same checkout, without requiring complaints or procedures. Implement the approved checkout RPC boundary with explicit contract validation. Reject malformed, unsupported, or inconsistent patient/course/service identities before any effect commits.
 - [ ] **P10.02 · AI** — Derive caller, clinic, recorder, and authoritative timestamps on the backend. Do not trust client-supplied ownership, admin status, invoice status, fee, or price fields.
 - [ ] **P10.03 · AI** — Enforce authorization and ownership for every referenced record, including nested service selections. A valid patient ID must not legitimize another patient's course or another clinic's source.
 - [ ] **P10.04 · AI** — Implement the selected operation-key acquisition and same-payload replay/conflict behavior. Store the operation result and committed effects atomically; a partial receipt must not masquerade as a successful checkout.

@@ -8,9 +8,11 @@ Each entry has a recommended default so implementation can be discussed concrete
 
 **Choice:** full clinic MVP versus the non-package ordinary-therapy workflow in README. Full MVP serves the owner but includes substantial package and settlement engineering. The subset is faster to demonstrate but does not cover typical package users.
 
-**Recommend:** the README subset, including multiple complaints, real authorization, issuance, full single-tender payment, Pay Later and later full payment. Seed catalogs; hide notes and package/standalone/fee-only entry; do not introduce partial/split/waiver/refund controls. Reject unsupported operations on the backend too. Document these as demo limitations, not forbidden clinic policy.
+**Recommend:** the README subset, including multiple complaints, real authorization, issuance, full single-tender payment, Pay Later and later full payment. Seed catalogs; hide notes and package/standalone entry; do not introduce partial/split/waiver/refund controls. Reject unsupported operations on the backend too. Document these as demo limitations, not forbidden clinic policy.
 
-**Om decides:** this explicit boundary, including the additional notes/DOB/catalog cuts. **Blocks:** P02–P18 scope-sensitive implementation. A scope revision changes both tasks and acceptance scenarios before coding.
+**Approved 18 November by Om:** Include one examination-only entry point using the same checkout and fee rules as therapy. Schedule it with checkout.
+
+**Om decides:** the remaining demonstration boundary, including the additional notes/DOB/catalog cuts. **Blocks:** P02–P18 scope-sensitive implementation. A scope revision changes both tasks and acceptance scenarios before coding.
 
 ## D02 — Visual baseline and PR adoption
 
@@ -158,9 +160,11 @@ Do not let the client choose PAID or fabricate received_at/recorded_by. Partial,
 
 **Recommend for review:** home is saved daily activity + patient search, patient/:id shows real history, and an issued invoice has a recoverable address/identifier. Decide whether workflow steps share one route or use separate routes; direct linking to a later step without context must recover safely rather than show another mock patient.
 
-Propose one ledger row per saved checkout, with complaint/visit summary and separately labeled payment state. Counts must say whether they count patients, visits or checkouts. Existing Waiting/In Therapy badges must not imply persisted queue state. Patient history uses saved course/visit/invoice relations; unsupported package/vitals panels are hidden, not filled with fake data.
+Propose one ledger row per saved checkout, with complaint/visit summary and separately labeled payment state. Counts must say whether they count patients, visits or checkouts. Om clarified on 18 November that the ledger is a log of care entered after therapy finishes. Its two display states are **Completed** for finished and unpaid and **Paid** for finished and paid. These are ledger labels. The existing invoice settlement rules and the approved examination-only checkout remain in effect. Patient history uses saved course/visit/invoice relations; unsupported package/vitals panels are hidden, not filled with fake data.
 
 Every navigable ledger row needs its saved patient ID. If existing profile URL filters are retained, validate their complaint identity against the currently loaded patient's courses. Recommend a safe default history view with a visible correction for an invalid filter, not a misleading empty history. Use deterministic sorting with a stable tie-breaker. These adapt existing issues #88–#90 without adding a new timeline redesign.
+
+Om confirmed that patient search covers the full patient directory, regardless of whether a patient already has a visit in today's ledger. Ledger entries reference patient IDs from that directory.
 
 **Om approves:** visible route/row behavior and reuse. **Blocks:** P07/P13/P16.
 
