@@ -4,6 +4,8 @@
 > **Architectural Laboratory & PostgreSQL / Supabase v11 Invariant Engine**  
 > Pairing with the [`clinic-demo`](https://github.com/omsrivastava512/clinic-demo) outpatient physiotherapy and rehabilitation frontend.
 
+Frontend workflow decisions, including the procedure selector, are indexed in [Frontend workflow decisions](decisions/frontend-workflows/README.md).
+
 ---
 
 ## 1. Executive Summary & Architectural Philosophy
